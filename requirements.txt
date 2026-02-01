@@ -1,0 +1,5 @@
+Flask==2.3.2
+matplotlib==3.10.8
+pandas==3.0.0
+statsmodels==0.14.6
+yfinance==1.1.0

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VAR Forecast</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <style>
+        /* Make tables scrollable if too long */
+        .scrollable-table {
+            max-height: 400px; /* adjust height as needed */
+            overflow-y: auto;
+        }
+        .block {
+            margin-bottom: 50px; /* Adjust spacing between sections */
+        }
+
+    </style>
+</head>
+<body class="p-4">
+
+<h1>VAR Forecast for Stocks/Materials</h1>
+
+<form method="POST" class="mb-4">
+    <label for="stocks" class="form-label">Enter stock symbols (comma separated, e.g., TCS.NS, RELIANCE.NS):</label>
+    <input type="text" name="stocks" class="form-control" required>
+    <button type="submit" class="btn btn-primary mt-2">Run Forecast</button>
+</form>
+
+{% if combined_table %}
+    <h3>Historical + Forecast Data</h3>
+    <div class="table-responsive scrollable-table">
+        {{ combined_table|safe }}
+    </div>
+
+    <h3>Forecasted Prices</h3>
+    <div class="table-responsive scrollable-table">
+        {{ forecast_table|safe }}
+    </div>
+
+    <h3>Graph</h3>
+    <img src="{{ graph_path }}" alt="Forecast Graph" class="img-fluid">
+{% endif %}
+
+</body>
+</html>
